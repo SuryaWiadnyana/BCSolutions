@@ -1,0 +1,18 @@
+.text-js {
+    display: inline-block;
+    position: relative;
+}
+
+.text-js span.line-1,
+.text-js span.line-2 {
+    white-space: nowrap;
+}
+
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
