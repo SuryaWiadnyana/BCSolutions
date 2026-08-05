@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Son Daven Dynamic Horizontal Gallery</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<!-- NAVBAR HEADER -->
+		<header class="navbar">
+			<div class="nav-left">
+				<button class="menu-btn">
+					<span class="hamburger"></span>
+					<span>MENU</span>
+				</button>
+				<a href="#" class="nav-link">AEROTOUR</a>
+			</div>
+
+			<div class="logo">SON DAVEN</div>
+
+			<div class="nav-right">
+				<span class="lang-select">UA</span>
+				<button class="consult-btn">CONSULTATION</button>
+			</div>
+		</header>
+
+		<!-- HORIZONTAL SCROLL WRAPPER -->
+		<main class="scroll-wrapper" id="scrollWrapper">
+			<div class="gallery-track" id="galleryTrack">
+				<!-- Kartu-kartu akan di-render secara dinamis dari JS atau ditambah manual di sini -->
+			</div>
+		</main>
+
+		<!-- HINT / INDICATOR SCROLL -->
+		<div class="scroll-hint">
+			<span>SCROLL FOR SLIDE →</span>
+		</div>
+
+		<!-- OVERLAY DETAIL MODAL -->
+		<div class="modal-overlay" id="modalOverlay">
+			<div class="modal-content">
+				<button class="close-modal-btn" id="closeModal">&times;</button>
+				<h2 id="modalTitle">Title</h2>
+				<p id="modalDesc">Description goes here...</p>
+			</div>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>
