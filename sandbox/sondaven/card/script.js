@@ -42,13 +42,16 @@ document.addEventListener("DOMContentLoaded", () => {
 	const modalDesc = document.getElementById("modalDesc");
 	const closeModal = document.getElementById("closeModal");
 
-	// Elemen Drawer (jika ada di HTML)
+	// Elemen Drawer
 	const menuToggle = document.getElementById("menuToggle");
 	const drawerMenu = document.getElementById("drawerMenu");
 	const closeDrawer = document.getElementById("closeDrawer");
 	const drawerBackdrop = document.getElementById("drawerBackdrop");
 
 	const cardElements = [];
+
+	// Padding kanan pas agar kartu terakhir dapat di-scroll penuh
+	track.style.paddingRight = "25vw";
 
 	// 1. RENDER CARDS
 	cardsData.forEach((item, index) => {
@@ -75,8 +78,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 		track.appendChild(cardEl);
 
-		// Rotasi dasar dibuat lebih kecil (-1/1) agar alur kemiringan lebih dominan dan rapi
-		const baseRotation = index % 2 === 0 ? -1 : 1;
+		// Rotasi individual asli kartu (-4° dan 3°)
+		const baseRotation = index % 2 === 0 ? -4 : 3;
 
 		const cardObj = {
 			el: cardEl,
@@ -98,39 +101,48 @@ document.addEventListener("DOMContentLoaded", () => {
 		cardElements.push(cardObj);
 	});
 
-	// 2. SCROLL & FLY ANIMATION LOOP (DENGAN KEMIRINGAN BARU)
+	function getMaxScroll() {
+		return Math.max(0, scrollWrapper.scrollWidth - scrollWrapper.clientWidth);
+	}
+
+	// 2. SCROLL & FLY ANIMATION LOOP
 	let currentScroll = 0;
 	let targetScroll = 0;
 
 	const scrollSpeed = 0.85;
-	const ease = 0.1;
+	const ease = 0.08;
 
 	function animate() {
 		currentScroll += (targetScroll - currentScroll) * ease;
 		scrollWrapper.scrollLeft = currentScroll;
 
-		// EFEK PARALLAX BACKGROUND
-		const maxScroll = scrollWrapper.scrollWidth - scrollWrapper.clientWidth;
+		const maxScroll = getMaxScroll();
 		const scrollProgress = maxScroll > 0 ? currentScroll / maxScroll : 0;
+
+		// EFEK PARALLAX BACKGROUND
 		const bgTranslateX = scrollProgress * -8;
 		bgLayer.style.transform = `translateX(${bgTranslateX}%)`;
 
-		// KEMIRINGAN ALUR BARU (LEBIH LANDAI & ELEGUS)
+		// PERHITUNGAN KETINGGIAN & KEMIRINGAN LINTASAN PAS DI TENGAH
 		cardElements.forEach((item) => {
 			const { el, baseRotation, isHovered } = item;
 
 			const relativePos = el.offsetLeft - currentScroll;
 
-			// Pengali 0.08 membuat alur turun vertikal lebih landai (sebelumnya 0.15)
-			const flyY = (relativePos - window.innerWidth * 0.2) * 0.08;
+			// Titik tengah layar (0.5) dengan faktor kemiringan yang tidak terlalu ekstrem (0.28)
+			const rawFlyY = (relativePos - window.innerWidth * 0.5) * 0.28;
+
+			// Offset dinaikkan sedikit (+10px) agar galeri kembali ke area tengah vertikal layar
+			const offsetY = 10;
+			const flyY = rawFlyY + offsetY;
 
 			const targetHover = isHovered ? 1 : 0;
 			item.hoverProgress += (targetHover - item.hoverProgress) * 0.1;
 
 			const scale = 1 + item.hoverProgress * 0.05;
 
-			// Rotasi dari pergerakan alur dibuat sangat halus (0.005)
-			const flyRotation = flyY * 0.005;
+			// Rotasi berimbang mengikuti garis lintasan
+			const flyRotation = rawFlyY * 0.01;
 
 			const currentRotation =
 				baseRotation * (1 - item.hoverProgress) +
@@ -152,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			const delta =
 				Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
 			targetScroll += delta * scrollSpeed;
-			const maxScroll = scrollWrapper.scrollWidth - scrollWrapper.clientWidth;
+			const maxScroll = getMaxScroll();
 			targetScroll = Math.max(0, Math.min(targetScroll, maxScroll));
 		},
 		{ passive: false },
@@ -181,7 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			const diffX = startX - currentX;
 
 			targetScroll = touchStartScroll + diffX * 1.2;
-			const maxScroll = scrollWrapper.scrollWidth - scrollWrapper.clientWidth;
+			const maxScroll = getMaxScroll();
 			targetScroll = Math.max(0, Math.min(targetScroll, maxScroll));
 		},
 		{ passive: true },
@@ -208,7 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		});
 	}
 
-	// 6. DRAWER MENU EVENT HANDLERS (JIKA ELEMEN TERSEDIA)
+	// 6. DRAWER MENU EVENT HANDLERS
 	if (menuToggle && drawerMenu && closeDrawer && drawerBackdrop) {
 		const openDrawerFunc = () => {
 			drawerMenu.classList.add("active");
