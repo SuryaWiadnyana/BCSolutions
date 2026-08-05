@@ -352,6 +352,80 @@ h4 {
 	color: var(--text-secondary);
 }
 
+/* Services */
+.services-section {
+	padding: 8rem 0;
+	background-color: var(--bg-primary);
+}
+
+.services-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 2rem;
+}
+
+.service-card {
+	background: #ffffff;
+	padding: 2.5rem;
+	border-radius: 12px;
+	box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+	border-top: 4px solid var(--accent);
+	transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+	transform: translateY(-5px);
+}
+
+.service-card h3 {
+	color: var(--bg-secondary);
+	font-size: 1.25rem;
+	margin-bottom: 1rem;
+}
+
+.service-card p {
+	color: var(--text-secondary);
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+/* Why Us Section */
+.why-us-section {
+	padding: 8rem 0;
+	background-color: var(--bg-secondary);
+	color: #ffffff;
+}
+
+.why-us-section .section-heading h2 {
+	color: #ffffff;
+}
+
+.why-us-section .section-heading p {
+	color: rgba(255,255,255,0.8);
+}
+
+.why-grid {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1.5rem;
+}
+
+.why-badge {
+	background: rgba(255,255,255,0.1);
+	padding: 1rem 1.5rem;
+	border-radius: 50px;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	border: 1px solid rgba(255,255,255,0.2);
+}
+
+.check-icon {
+	color: var(--accent);
+}
+
 /* Portfolio (Ide 4) */
 .portfolio-section {
 	padding: 8rem 0;
