@@ -35,10 +35,18 @@ document.addEventListener("DOMContentLoaded", () => {
 	const track = document.getElementById("galleryTrack");
 	const scrollWrapper = document.getElementById("scrollWrapper");
 	const bgLayer = document.getElementById("bgLayer");
+
+	// Elemen Modal
 	const modalOverlay = document.getElementById("modalOverlay");
 	const modalTitle = document.getElementById("modalTitle");
 	const modalDesc = document.getElementById("modalDesc");
 	const closeModal = document.getElementById("closeModal");
+
+	// Elemen Drawer (jika ada di HTML)
+	const menuToggle = document.getElementById("menuToggle");
+	const drawerMenu = document.getElementById("drawerMenu");
+	const closeDrawer = document.getElementById("closeDrawer");
+	const drawerBackdrop = document.getElementById("drawerBackdrop");
 
 	const cardElements = [];
 
@@ -47,24 +55,28 @@ document.addEventListener("DOMContentLoaded", () => {
 		const cardEl = document.createElement("div");
 		cardEl.classList.add("card");
 		cardEl.innerHTML = `
-      <div class="card-inner">
-        <img src="${item.img}" alt="${item.title}">
-        <div class="card-footer">
-          <span class="card-title">${item.title}</span>
-          <button class="toggle-btn" aria-label="Open detail">+</button>
-        </div>
-      </div>
-    `;
+            <div class="card-inner">
+                <img src="${item.img}" alt="${item.title}" loading="lazy">
+                <div class="card-footer">
+                    <span class="card-title">${item.title}</span>
+                    <button class="toggle-btn" aria-label="Open details for ${item.title}">+</button>
+                </div>
+            </div>
+        `;
 
 		cardEl.addEventListener("click", () => {
 			modalTitle.innerText = item.title;
 			modalDesc.innerText = item.desc;
 			modalOverlay.classList.add("active");
+			if (modalOverlay.hasAttribute("aria-hidden")) {
+				modalOverlay.setAttribute("aria-hidden", "false");
+			}
 		});
 
 		track.appendChild(cardEl);
 
-		const baseRotation = index % 2 === 0 ? -4 : 3;
+		// Rotasi dasar dibuat lebih kecil (-1/1) agar alur kemiringan lebih dominan dan rapi
+		const baseRotation = index % 2 === 0 ? -1 : 1;
 
 		const cardObj = {
 			el: cardEl,
@@ -86,37 +98,44 @@ document.addEventListener("DOMContentLoaded", () => {
 		cardElements.push(cardObj);
 	});
 
-	// 2. SCROLL & FLY ANIMATION LOOP
+	// 2. SCROLL & FLY ANIMATION LOOP (DENGAN KEMIRINGAN BARU)
 	let currentScroll = 0;
 	let targetScroll = 0;
 
 	const scrollSpeed = 0.85;
-	const ease = 0.08;
+	const ease = 0.1;
 
 	function animate() {
 		currentScroll += (targetScroll - currentScroll) * ease;
 		scrollWrapper.scrollLeft = currentScroll;
 
-		// EFEK PARALLAX PADA BACKGROUND IMAGE (Background bergeser lambat)
+		// EFEK PARALLAX BACKGROUND
 		const maxScroll = scrollWrapper.scrollWidth - scrollWrapper.clientWidth;
 		const scrollProgress = maxScroll > 0 ? currentScroll / maxScroll : 0;
-		const bgTranslateX = scrollProgress * -8; // Bergeser maksimal -8%
+		const bgTranslateX = scrollProgress * -8;
 		bgLayer.style.transform = `translateX(${bgTranslateX}%)`;
 
-		// ANIMASI KARTU TURUN KE KANAN BAWAH + HOVER
+		// KEMIRINGAN ALUR BARU (LEBIH LANDAI & ELEGUS)
 		cardElements.forEach((item) => {
 			const { el, baseRotation, isHovered } = item;
 
 			const relativePos = el.offsetLeft - currentScroll;
-			const flyY = (relativePos - window.innerWidth * 0.3) * 0.15;
+
+			// Pengali 0.08 membuat alur turun vertikal lebih landai (sebelumnya 0.15)
+			const flyY = (relativePos - window.innerWidth * 0.2) * 0.08;
 
 			const targetHover = isHovered ? 1 : 0;
 			item.hoverProgress += (targetHover - item.hoverProgress) * 0.1;
 
 			const scale = 1 + item.hoverProgress * 0.05;
+
+			// Rotasi dari pergerakan alur dibuat sangat halus (0.005)
+			const flyRotation = flyY * 0.005;
+
 			const currentRotation =
 				baseRotation * (1 - item.hoverProgress) +
-				flyY * 0.02 * (1 - item.hoverProgress);
+				flyRotation * (1 - item.hoverProgress);
+
 			const currentFlyY = flyY - item.hoverProgress * 15;
 
 			el.style.transform = `translateY(${currentFlyY}px) rotate(${currentRotation}deg) scale(${scale})`;
@@ -125,28 +144,86 @@ document.addEventListener("DOMContentLoaded", () => {
 		requestAnimationFrame(animate);
 	}
 
+	// 3. KONTROL MOUSE WHEEL & TRACKPAD
 	scrollWrapper.addEventListener(
 		"wheel",
 		(e) => {
 			e.preventDefault();
-
-			targetScroll += e.deltaY * scrollSpeed;
+			const delta =
+				Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+			targetScroll += delta * scrollSpeed;
 			const maxScroll = scrollWrapper.scrollWidth - scrollWrapper.clientWidth;
 			targetScroll = Math.max(0, Math.min(targetScroll, maxScroll));
 		},
 		{ passive: false },
 	);
 
+	// 4. TOUCH / SWIPE SUPPORT UNTUK MOBILE
+	let isTouching = false;
+	let startX = 0;
+	let touchStartScroll = 0;
+
+	scrollWrapper.addEventListener(
+		"touchstart",
+		(e) => {
+			isTouching = true;
+			startX = e.touches[0].clientX;
+			touchStartScroll = targetScroll;
+		},
+		{ passive: true },
+	);
+
+	scrollWrapper.addEventListener(
+		"touchmove",
+		(e) => {
+			if (!isTouching) return;
+			const currentX = e.touches[0].clientX;
+			const diffX = startX - currentX;
+
+			targetScroll = touchStartScroll + diffX * 1.2;
+			const maxScroll = scrollWrapper.scrollWidth - scrollWrapper.clientWidth;
+			targetScroll = Math.max(0, Math.min(targetScroll, maxScroll));
+		},
+		{ passive: true },
+	);
+
+	scrollWrapper.addEventListener("touchend", () => {
+		isTouching = false;
+	});
+
 	requestAnimationFrame(animate);
 
-	// 3. TUTUP MODAL
-	closeModal.addEventListener("click", () => {
+	// 5. MODAL EVENT HANDLERS
+	const closeModalFunc = () => {
 		modalOverlay.classList.remove("active");
-	});
-
-	modalOverlay.addEventListener("click", (e) => {
-		if (e.target === modalOverlay) {
-			modalOverlay.classList.remove("active");
+		if (modalOverlay.hasAttribute("aria-hidden")) {
+			modalOverlay.setAttribute("aria-hidden", "true");
 		}
-	});
+	};
+
+	if (closeModal) closeModal.addEventListener("click", closeModalFunc);
+	if (modalOverlay) {
+		modalOverlay.addEventListener("click", (e) => {
+			if (e.target === modalOverlay) closeModalFunc();
+		});
+	}
+
+	// 6. DRAWER MENU EVENT HANDLERS (JIKA ELEMEN TERSEDIA)
+	if (menuToggle && drawerMenu && closeDrawer && drawerBackdrop) {
+		const openDrawerFunc = () => {
+			drawerMenu.classList.add("active");
+			drawerBackdrop.classList.add("active");
+			drawerMenu.setAttribute("aria-hidden", "false");
+		};
+
+		const closeDrawerFunc = () => {
+			drawerMenu.classList.remove("active");
+			drawerBackdrop.classList.remove("active");
+			drawerMenu.setAttribute("aria-hidden", "true");
+		};
+
+		menuToggle.addEventListener("click", openDrawerFunc);
+		closeDrawer.addEventListener("click", closeDrawerFunc);
+		drawerBackdrop.addEventListener("click", closeDrawerFunc);
+	}
 });

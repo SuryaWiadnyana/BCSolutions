@@ -245,3 +245,12 @@ body {
 	font-size: 1.8rem;
 	cursor: pointer;
 }
+
+/* Cari bagian .gallery-track dan ubah gap-nya */
+.gallery-track {
+	display: flex;
+	align-items: center;
+	gap: 60px; /* Diubah dari 80px menjadi 60px agar lebih rapat sedikit */
+	padding: 0 15vw;
+	min-width: max-content;
+}
