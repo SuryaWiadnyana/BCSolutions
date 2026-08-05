@@ -1,4 +1,3 @@
-// DATA CARDS DINAMIS
 const cardsData = [
 	{
 		title: "WELLNESS & SPA",
@@ -35,6 +34,7 @@ const cardsData = [
 document.addEventListener("DOMContentLoaded", () => {
 	const track = document.getElementById("galleryTrack");
 	const scrollWrapper = document.getElementById("scrollWrapper");
+	const bgLayer = document.getElementById("bgLayer");
 	const modalOverlay = document.getElementById("modalOverlay");
 	const modalTitle = document.getElementById("modalTitle");
 	const modalDesc = document.getElementById("modalDesc");
@@ -97,28 +97,28 @@ document.addEventListener("DOMContentLoaded", () => {
 		currentScroll += (targetScroll - currentScroll) * ease;
 		scrollWrapper.scrollLeft = currentScroll;
 
+		// EFEK PARALLAX PADA BACKGROUND IMAGE (Background bergeser lambat)
+		const maxScroll = scrollWrapper.scrollWidth - scrollWrapper.clientWidth;
+		const scrollProgress = maxScroll > 0 ? currentScroll / maxScroll : 0;
+		const bgTranslateX = scrollProgress * -8; // Bergeser maksimal -8%
+		bgLayer.style.transform = `translateX(${bgTranslateX}%)`;
+
+		// ANIMASI KARTU TURUN KE KANAN BAWAH + HOVER
 		cardElements.forEach((item) => {
 			const { el, baseRotation, isHovered } = item;
 
-			// HITUNG POSISI RELATIF KARTU
 			const relativePos = el.offsetLeft - currentScroll;
-
-			// DIUBAH: Pengali dinonaktifkan dari minus (-0.15) menjadi positif (+0.15)
-			// Hasilnya: Saat di-scroll ke kanan, posisi Y bertambah (turun ke kanan bawah)
 			const flyY = (relativePos - window.innerWidth * 0.3) * 0.15;
 
-			// INTERPOLASI SMOOTH HOVER PROGRESS
 			const targetHover = isHovered ? 1 : 0;
 			item.hoverProgress += (targetHover - item.hoverProgress) * 0.1;
 
-			// GABUNGKAN FLY Y + HOVER STATE
 			const scale = 1 + item.hoverProgress * 0.05;
 			const currentRotation =
 				baseRotation * (1 - item.hoverProgress) +
 				flyY * 0.02 * (1 - item.hoverProgress);
 			const currentFlyY = flyY - item.hoverProgress * 15;
 
-			// TERAPKAN TRANSFORMASI DENGAN EFEK KE KANAN BAWAH
 			el.style.transform = `translateY(${currentFlyY}px) rotate(${currentRotation}deg) scale(${scale})`;
 		});
 
