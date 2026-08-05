@@ -40,8 +40,10 @@ document.addEventListener("DOMContentLoaded", () => {
 	const modalDesc = document.getElementById("modalDesc");
 	const closeModal = document.getElementById("closeModal");
 
+	const cardElements = [];
+
 	// 1. RENDER CARDS
-	cardsData.forEach((item) => {
+	cardsData.forEach((item, index) => {
 		const cardEl = document.createElement("div");
 		cardEl.classList.add("card");
 		cardEl.innerHTML = `
@@ -61,32 +63,66 @@ document.addEventListener("DOMContentLoaded", () => {
 		});
 
 		track.appendChild(cardEl);
+
+		const baseRotation = index % 2 === 0 ? -4 : 3;
+
+		const cardObj = {
+			el: cardEl,
+			baseRotation,
+			isHovered: false,
+			hoverProgress: 0,
+		};
+
+		cardEl.addEventListener("mouseenter", () => {
+			cardObj.isHovered = true;
+			cardEl.classList.add("is-hovered");
+		});
+
+		cardEl.addEventListener("mouseleave", () => {
+			cardObj.isHovered = false;
+			cardEl.classList.remove("is-hovered");
+		});
+
+		cardElements.push(cardObj);
 	});
 
-	// 2. CUSTOM SMOOTH & CONTROLLED SPEED SCROLL LOGIC
+	// 2. SCROLL & FLY ANIMATION LOOP
 	let currentScroll = 0;
 	let targetScroll = 0;
-	let isScrolling = false;
 
-	// UBAH NILAI INI UNTUK KECEPATAN SCROLL
-	// 1.0 = normal, 0.5 = lebih lambat/halus, 2.0 = lebih cepat
 	const scrollSpeed = 0.85;
-
-	// Tingkat kehalusan transisi (0.05 - 0.2). Semakin kecil nilai 'ease', semakin mulus/creamy efeknya
 	const ease = 0.08;
 
-	function smoothScrollAnimation() {
-		// Interpolasi linier (LERP) untuk pergerakan mulus tanpa patah-patah
+	function animate() {
 		currentScroll += (targetScroll - currentScroll) * ease;
-
 		scrollWrapper.scrollLeft = currentScroll;
 
-		// Hentikan loop animasi saat posisi sudah cukup dekat
-		if (Math.abs(targetScroll - currentScroll) > 0.5) {
-			requestAnimationFrame(smoothScrollAnimation);
-		} else {
-			isScrolling = false;
-		}
+		cardElements.forEach((item) => {
+			const { el, baseRotation, isHovered } = item;
+
+			// HITUNG POSISI RELATIF KARTU
+			const relativePos = el.offsetLeft - currentScroll;
+
+			// DIUBAH: Pengali dinonaktifkan dari minus (-0.15) menjadi positif (+0.15)
+			// Hasilnya: Saat di-scroll ke kanan, posisi Y bertambah (turun ke kanan bawah)
+			const flyY = (relativePos - window.innerWidth * 0.3) * 0.15;
+
+			// INTERPOLASI SMOOTH HOVER PROGRESS
+			const targetHover = isHovered ? 1 : 0;
+			item.hoverProgress += (targetHover - item.hoverProgress) * 0.1;
+
+			// GABUNGKAN FLY Y + HOVER STATE
+			const scale = 1 + item.hoverProgress * 0.05;
+			const currentRotation =
+				baseRotation * (1 - item.hoverProgress) +
+				flyY * 0.02 * (1 - item.hoverProgress);
+			const currentFlyY = flyY - item.hoverProgress * 15;
+
+			// TERAPKAN TRANSFORMASI DENGAN EFEK KE KANAN BAWAH
+			el.style.transform = `translateY(${currentFlyY}px) rotate(${currentRotation}deg) scale(${scale})`;
+		});
+
+		requestAnimationFrame(animate);
 	}
 
 	scrollWrapper.addEventListener(
@@ -94,20 +130,14 @@ document.addEventListener("DOMContentLoaded", () => {
 		(e) => {
 			e.preventDefault();
 
-			// Akumulasi target scroll dengan memperhitungkan sensitivitas kecepatan
 			targetScroll += e.deltaY * scrollSpeed;
-
-			// Batasi target scroll agar tidak keluar dari batas konten
 			const maxScroll = scrollWrapper.scrollWidth - scrollWrapper.clientWidth;
 			targetScroll = Math.max(0, Math.min(targetScroll, maxScroll));
-
-			if (!isScrolling) {
-				isScrolling = true;
-				requestAnimationFrame(smoothScrollAnimation);
-			}
 		},
 		{ passive: false },
 	);
+
+	requestAnimationFrame(animate);
 
 	// 3. TUTUP MODAL
 	closeModal.addEventListener("click", () => {
