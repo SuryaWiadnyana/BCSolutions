@@ -2,58 +2,88 @@ document.addEventListener("DOMContentLoaded", function () {
     const textJs = document.querySelector(".text-js");
     if (!textJs) return;
 
-    // Get the two lines
     const line1El = textJs.querySelector(".line-1");
     const line2El = textJs.querySelector(".line-2");
 
     if (!line1El || !line2El) return;
 
-    // Save text and clear it
-    const text1 = line1El.innerText;
-    const text2 = line2El.innerText;
+    // The sets of texts to type
+    const textSets = [
+        [line1El.innerText.trim(), line2El.innerText.trim()],
+        ["Maximum revenue.", "Minimal hassle."],
+        ["Seamless experience.", "Data-driven growth."]
+    ];
 
     line1El.innerText = "";
     line2El.innerText = "";
 
-    // Create a blinking cursor element
     const cursor = document.createElement("span");
     cursor.innerText = "|";
     cursor.style.fontWeight = "400";
     cursor.style.color = "var(--accent)";
     cursor.style.animation = "blink 1s step-end infinite";
-    
-    // Put cursor at the start of line 1 initially
-    line1El.appendChild(cursor);
 
-    let i = 0;
-    let j = 0;
+    let currentSetIndex = 0;
     const typingSpeed = 70; // ms per character
+    const deletingSpeed = 40; // ms per character when deleting
+    const pauseBetweenSets = 3000; // 3 seconds pause as requested
+    const pauseBetweenLines = 500; // pause between line 1 and line 2
 
-    // Start typing after a short delay
-    setTimeout(() => {
+    function startSet() {
+        line1El.innerText = "";
+        line2El.innerText = "";
+        
+        let text1 = textSets[currentSetIndex][0];
+        let text2 = textSets[currentSetIndex][1];
+        
+        let i = 0;
+        let j = 0;
+
         function typeLine1() {
             if (i < text1.length) {
-                // Update text and append cursor at the end of this line
                 line1El.innerText = text1.substring(0, i + 1);
                 line1El.appendChild(cursor);
                 i++;
                 setTimeout(typeLine1, typingSpeed);
             } else {
-                // Pause before starting the second line
-                setTimeout(typeLine2, 500);
+                setTimeout(typeLine2, pauseBetweenLines);
             }
         }
 
         function typeLine2() {
             if (j < text2.length) {
-                // Update text and move cursor to the end of the second line
                 line2El.innerText = text2.substring(0, j + 1);
                 line2El.appendChild(cursor);
                 j++;
                 setTimeout(typeLine2, typingSpeed);
+            } else {
+                // Done typing both lines. Pause for 3 seconds, then delete.
+                setTimeout(deleteBothLines, pauseBetweenSets);
             }
         }
 
+        function deleteBothLines() {
+            if (j > 0) {
+                j--;
+                line2El.innerText = text2.substring(0, j);
+                line2El.appendChild(cursor);
+                setTimeout(deleteBothLines, deletingSpeed);
+            } else if (i > 0) {
+                i--;
+                line1El.innerText = text1.substring(0, i);
+                line1El.appendChild(cursor);
+                setTimeout(deleteBothLines, deletingSpeed);
+            } else {
+                // Done deleting. Move to next set.
+                currentSetIndex = (currentSetIndex + 1) % textSets.length;
+                setTimeout(startSet, 500); // small pause before typing next set
+            }
+        }
+
+        line1El.appendChild(cursor);
         typeLine1();
-    }, 1000);
+    }
+
+    // Start typing after a short delay
+    setTimeout(startSet, 1000);
 });

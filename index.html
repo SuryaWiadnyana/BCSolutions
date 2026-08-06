@@ -21,16 +21,16 @@
 		<link rel="stylesheet" href="codepen/css/infinite-carousel.css" />
 	</head>
 	<body>
-		<nav class="navbar">
+		<!-- <nav class="navbar">
 			<div class="logo">Bali Cabin.</div>
 			<div class="nav-links">
 				<a href="#how-it-works">How It Works</a>
 				<a href="#portfolio">Portfolio</a>
 				<a href="#calculator" class="btn-primary">Calculate Potential</a>
 			</div>
-		</nav>
+		</nav> -->
 
-		<!-- Ide 1: Split Reality -->
+		<!-- Split Reality -->
 		<header class="hero-split">
 			<div class="hero-panel left-panel">
 				<div class="hero-content">
@@ -41,7 +41,9 @@
 						</h1>
 					</div>
 					<p>
-						Hospitality yang santai di permukaan, presisi di baliknya. Setiap cabin, setiap rupiah, terlacak. <strong>Smart Solution, Better Growth.</strong>
+						Hospitality yang santai di permukaan, presisi di baliknya. Setiap
+						cabin, setiap rupiah, terlacak.
+						<strong>Smart Solution, Better Growth.</strong>
 					</p>
 				</div>
 			</div>
@@ -163,24 +165,75 @@
 			<div class="container">
 				<div class="section-heading text-center">
 					<h2>Layanan Utama Kami</h2>
-					<p>Solusi komprehensif untuk mengoptimalkan properti Anda dari segala sisi.</p>
+					<p>
+						Solusi komprehensif untuk mengoptimalkan properti Anda dari segala
+						sisi.
+					</p>
 				</div>
 				<div class="services-grid">
 					<div class="service-card reveal">
-						<h3>Full Property Management</h3>
-						<p>Solusi end-to-end untuk pemilik properti individu, investor, developer, dan builder.</p>
+						<div class="card-inner">
+							<div class="card-front">
+								<span class="service-logo">
+									<img src="assets/images/icons/desktop_cloud.svg" alt="" />
+								</span>
+							</div>
+							<div class="card-back">
+								<h3>Full Property Management</h3>
+								<p>
+									Solusi end-to-end untuk pemilik properti individu, investor,
+									developer, dan builder.
+								</p>
+							</div>
+						</div>
 					</div>
 					<div class="service-card reveal">
-						<h3>Revenue Management</h3>
-						<p>Optimalisasi pricing harian, demand forecasting, dan manajemen sumber daya secara real-time.</p>
+						<div class="card-inner">
+							<div class="card-front">
+								<span class="service-logo">
+									<img src="assets/images/icons/money.svg" alt="" />
+								</span>
+							</div>
+							<div class="card-back">
+								<h3>Revenue Management</h3>
+								<p>
+									Optimalisasi pricing harian, demand forecasting, dan manajemen
+									sumber daya secara real-time.
+								</p>
+							</div>
+						</div>
 					</div>
 					<div class="service-card reveal">
-						<h3>Digital Activation</h3>
-						<p>Strategi marketing lengkap untuk Villa, Guest House, Apartment, maupun Cabin Anda.</p>
+						<div class="card-inner">
+							<div class="card-front">
+								<span class="service-logo">
+									<img src="assets/images/icons/cognition_2.svg" alt="" />
+								</span>
+							</div>
+							<div class="card-back">
+								<h3>Digital Activation</h3>
+								<p>
+									Strategi marketing lengkap untuk Villa, Guest House,
+									Apartment, maupun Cabin Anda.
+								</p>
+							</div>
+						</div>
 					</div>
 					<div class="service-card reveal">
-						<h3>Hospitality Consultant</h3>
-						<p>Konsultasi mendalam mengenai standar operasional, guest experience, dan profitabilitas jangka panjang.</p>
+						<div class="card-inner">
+							<div class="card-front">
+								<span class="service-logo">
+									<img src="assets/images/icons/support_agent.svg" alt="" />
+								</span>
+							</div>
+							<div class="card-back">
+								<h3>Hospitality Consultant</h3>
+								<p>
+									Konsultasi mendalam mengenai standar operasional, guest
+									experience, dan profitabilitas jangka panjang.
+								</p>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -191,7 +244,10 @@
 			<div class="container">
 				<div class="section-heading text-center">
 					<h2>Why Bali Cabin?</h2>
-					<p>Alasan mengapa 25+ properti mempercayakan operasional dan pertumbuhan revenue mereka kepada kami.</p>
+					<p>
+						Alasan mengapa 25+ properti mempercayakan operasional dan
+						pertumbuhan revenue mereka kepada kami.
+					</p>
 				</div>
 				<div class="why-grid reveal">
 					<div class="why-badge">
@@ -213,75 +269,139 @@
 			</div>
 		</section>
 
-		<!-- Ide 4: Portfolio-First -->
-		<section id="portfolio" class="portfolio-section">
-			<div class="container">
-				<div class="section-heading">
-					<h2>Bukan Klaim, Tapi Bukti</h2>
-					<p>Hasil nyata dari sistem yang telah beroperasi.</p>
-				</div>
-
-				<div class="portfolio-grid">
-					<div class="portfolio-card reveal">
-						<div
-							class="card-image"
-							style="background-image: url(&quot;referensi-design.webp&quot;)"
-						></div>
-						<div class="card-overlay">
-							<h3>Villa Nanas</h3>
-							<div class="card-stats">
-								<div class="c-stat">
-									<span>Occupancy</span>
-									<strong>89%</strong>
+		<!-- Portfolio-First (Sticky Horizontal Scroll Gallery) -->
+		<div id="portfolioScrollWrapper" class="portfolio-h-wrapper">
+			<div class="portfolio-sticky-viewport" id="portfolioSticky">
+				<section id="portfolio">
+					<div class="portfolio-header container">
+						<h2>Bukan Klaim, Tapi Bukti</h2>
+						<p>
+							Scroll untuk melihat hasil nyata dari sistem yang telah
+							beroperasi.
+						</p>
+					</div>
+					<div class="portfolio-h-overflow">
+						<div class="portfolio-h-track" id="portfolioGalleryTrack">
+							<div class="portfolio-card sd-card">
+								<div
+									class="card-image"
+									style="
+										background-image: url(&quot;referensi-design.webp&quot;);
+									"
+								></div>
+								<div class="card-overlay">
+									<h3>Villa Nanas</h3>
+									<div class="card-stats">
+										<div class="c-stat">
+											<span>Occupancy</span><strong>89%</strong>
+										</div>
+										<div class="c-stat">
+											<span>Margin</span><strong>42%</strong>
+										</div>
+									</div>
 								</div>
-								<div class="c-stat">
-									<span>Margin</span>
-									<strong>42%</strong>
+							</div>
+							<div class="portfolio-card sd-card">
+								<div
+									class="card-image"
+									style="
+										background-image: url(&quot;portfolio/alvarendra.webp&quot;);
+									"
+								></div>
+								<div class="card-overlay">
+									<h3>Alvarendra Villa</h3>
+									<div class="card-stats">
+										<div class="c-stat">
+											<span>Occupancy</span><strong>91%</strong>
+										</div>
+										<div class="c-stat">
+											<span>Margin</span><strong>40%</strong>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="portfolio-card sd-card">
+								<div
+									class="card-image"
+									style="
+										background-image: url(&quot;portfolio/pondok_di_uma_villa.webp&quot;);
+									"
+								></div>
+								<div class="card-overlay">
+									<h3>Pondok Di Uma</h3>
+									<div class="card-stats">
+										<div class="c-stat">
+											<span>Occupancy</span><strong>95%</strong>
+										</div>
+										<div class="c-stat">
+											<span>Margin</span><strong>50%</strong>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="portfolio-card sd-card">
+								<div
+									class="card-image"
+									style="
+										background-image: url(&quot;portfolio/bella_belly.png&quot;);
+									"
+								></div>
+								<div class="card-overlay">
+									<h3>Bella Belly</h3>
+									<div class="card-stats">
+										<div class="c-stat">
+											<span>Occupancy</span><strong>88%</strong>
+										</div>
+										<div class="c-stat">
+											<span>Margin</span><strong>46%</strong>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="portfolio-card sd-card">
+								<div
+									class="card-image"
+									style="
+										background-image: url(&quot;portfolio/casaresidence.png&quot;);
+									"
+								></div>
+								<div class="card-overlay">
+									<h3>Casa Residence</h3>
+									<div class="card-stats">
+										<div class="c-stat">
+											<span>Occupancy</span><strong>86%</strong>
+										</div>
+										<div class="c-stat">
+											<span>Margin</span><strong>43%</strong>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="portfolio-card sd-card">
+								<div
+									class="card-image bg-placeholder-2"
+									style="background-color: #1e2630"
+								></div>
+								<div class="card-overlay">
+									<h3>Canggu Loop</h3>
+									<div class="card-stats">
+										<div class="c-stat">
+											<span>Occupancy</span><strong>85%</strong>
+										</div>
+										<div class="c-stat">
+											<span>Margin</span><strong>45%</strong>
+										</div>
+									</div>
 								</div>
 							</div>
 						</div>
 					</div>
-					<div class="portfolio-card reveal">
-						<div
-							class="card-image bg-placeholder"
-							style="background-color: #2a3441"
-						></div>
-						<div class="card-overlay">
-							<h3>Ubud Edge Cabin</h3>
-							<div class="card-stats">
-								<div class="c-stat">
-									<span>Occupancy</span>
-									<strong>94%</strong>
-								</div>
-								<div class="c-stat">
-									<span>Margin</span>
-									<strong>38%</strong>
-								</div>
-							</div>
-						</div>
+					<div class="portfolio-scroll-hint">
+						— Scroll ke bawah untuk menelusuri —
 					</div>
-					<div class="portfolio-card reveal">
-						<div
-							class="card-image bg-placeholder-2"
-							style="background-color: #1e2630"
-						></div>
-						<div class="card-overlay">
-							<h3>Canggu Loop</h3>
-							<div class="card-stats">
-								<div class="c-stat">
-									<span>Occupancy</span>
-									<strong>85%</strong>
-								</div>
-								<div class="c-stat">
-									<span>Margin</span>
-									<strong>45%</strong>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
+				</section>
 			</div>
-		</section>
+		</div>
 
 		<!-- Animated Carousel -->
 		<!-- <section
@@ -371,7 +491,7 @@
 		</section> -->
 
 		<!-- Infinite Carousel -->
-		<section style="padding: 3rem 0; background-color: var(--bg-primary)">
+		<!-- <section style="padding: 3rem 0; background-color: var(--bg-primary)">
 			<div class="slider">
 				<div class="slide-track">
 					<div class="slide">
@@ -413,7 +533,6 @@
 					<div class="slide">
 						<img src="portfolio/velbe_home.png" alt="Velbe Home" />
 					</div>
-					<!-- Duplicate set for seamless loop -->
 					<div class="slide">
 						<img src="portfolio/alvarendra.webp" alt="Alvarendra" />
 					</div>
@@ -455,9 +574,9 @@
 					</div>
 				</div>
 			</div>
-		</section>
+		</section> -->
 
-		<!-- Ide 6: Interactive Calculator -->
+		<!-- Interactive Calculator -->
 		<section id="calculator" class="calculator-section">
 			<div class="container">
 				<div class="calc-wrapper reveal">
@@ -502,17 +621,20 @@
 			</div>
 		</section>
 
-		<footer>
+		<!-- <footer>
 			<div class="container footer-content">
 				<div class="footer-brand">Bali Cabin.</div>
-				<div class="footer-text">A revenue engine in disguise.<br>Kantor: Denpasar Utara, Bali</div>
+				<div class="footer-text">
+					A revenue engine in disguise.<br />Kantor: Denpasar Utara, Bali
+				</div>
 				<div class="footer-copy">
 					&copy; 2026 Wirawan Holdings. All rights reserved.
 				</div>
 			</div>
-		</footer>
+		</footer> -->
 
 		<script src="script.js"></script>
 		<script src="codepen/js/typing.js"></script>
+		<script src="portfolio-scroll.js"></script>
 	</body>
 </html>
