@@ -365,6 +365,11 @@ h4 {
 	gap: 2rem;
 }
 
+/* Dots indicator — hidden by default, shown on mobile/tablet via media query */
+.services-dots {
+	display: none;
+}
+
 .service-card {
 	perspective: 1000px;
 	height: 350px;
@@ -809,15 +814,29 @@ footer {
 
 /* ── TABLET (≤ 1024px) ─────────────────────────────────────── */
 @media (max-width: 1024px) {
-	/* ── Services: disable 3D flip, show content statically ── */
+	/* ── Services: horizontal slider (no 3D flip) ── */
 	.services-grid {
-		grid-template-columns: repeat(2, 1fr);
+		display: flex;
+		overflow-x: auto;
+		overflow-y: hidden;
+		-webkit-overflow-scrolling: touch;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none; /* Firefox */
+		-ms-overflow-style: none; /* IE/Edge */
 		gap: 1.5rem;
+		padding: 0.5rem 0.25rem 1rem;
+		scroll-behavior: smooth;
+	}
+
+	.services-grid::-webkit-scrollbar {
+		display: none; /* Chrome/Safari */
 	}
 
 	.service-card {
 		perspective: none;
 		height: auto;
+		flex: 0 0 46%;
+		scroll-snap-align: center;
 	}
 
 	.service-card .card-inner {
@@ -894,6 +913,33 @@ footer {
 		color: var(--text-secondary);
 		font-size: 0.9rem;
 		line-height: 1.6;
+	}
+
+	/* ── Services: aesthetic dots indicator ── */
+	.services-dots {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 0.6rem;
+		margin-top: 2rem;
+	}
+
+	.services-dots .dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: rgba(10, 123, 99, 0.25);
+		border: none;
+		cursor: pointer;
+		padding: 0;
+		transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+	}
+
+	.services-dots .dot.active {
+		width: 28px;
+		border-radius: 50px;
+		background: var(--accent);
+		box-shadow: 0 2px 8px rgba(10, 123, 99, 0.35);
 	}
 
 	/* ── Portfolio: switch to native horizontal swipe ── */
@@ -990,10 +1036,14 @@ footer {
 		padding: 0 1.25rem;
 	}
 
-	/* ── Services: single column ── */
+	/* ── Services: full-width slider cards ── */
 	.services-grid {
-		grid-template-columns: 1fr;
 		gap: 1.25rem;
+		padding: 0.5rem 0.25rem 1rem;
+	}
+
+	.service-card {
+		flex: 0 0 88%;
 	}
 
 	.service-card .card-front {
