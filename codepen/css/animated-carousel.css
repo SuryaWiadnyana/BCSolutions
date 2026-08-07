@@ -1,0 +1,62 @@
+/* ====== Relevant CSS ====== */
+.scene,
+.a3d {
+	display: grid;
+}
+
+.scene {
+	/* prevent scrollbars */
+	overflow: hidden;
+	/* for 3D look; smaller = more extreme effect */
+	perspective: 35em;
+	mask: /* lateral fade */ linear-gradient(90deg, #0000, red 20% 80%, #0000);
+}
+
+.a3d {
+	place-self: center /* middle align */;
+	/* don't flatten 3D transformed children 
+	 * of this parent having its own 3D transform */
+	transform-style: preserve-3d;
+	animation: ry 32s linear infinite;
+}
+/* simplest y axis rotation */
+@keyframes ry {
+	to {
+		rotate: y 1turn;
+	}
+}
+
+.card {
+	/* base card width, you may change this */
+	--w: 17.5em;
+	/* compute base angle corresponding to a card */
+	--ba: 1turn/var(--n); /* in the future: sibling-count() */
+	grid-area: 1/ 1 /* stack in same one grid cell */;
+	width: var(--w);
+	aspect-ratio: 7/ 10;
+	object-fit: cover;
+	border-radius: 1.5em;
+	/* Visual separation styling */
+	box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 10px rgba(0, 0, 0, 0.2);
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	/* don't want to see back of cards in front of screen plane */
+	backface-visibility: hidden;
+	/* need to use a transform chain here, cannot use separate 
+	 * rotate & translate properties because they'd be applied 
+	 * in wrong order (translate, then rotate) for what we need */
+	transform: 
+		/* rotate around y axis; in the future: sibling-index() */ rotatey(
+			calc(var(--i) * var(--ba))
+		)
+		/* only after that translate along z axis with minus */
+		translatez(calc(-1 * (0.5 * var(--w) + 0.5em) / tan(0.5 * var(--ba))));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.a3d {
+		animation-duration: 128s;
+	}
+}
+
+/* ====== General page prettifying and layout ====== */
+/* Removed conflicting global body styles */
