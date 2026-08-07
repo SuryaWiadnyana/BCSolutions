@@ -578,6 +578,10 @@ h4 {
 	user-select: none;
 }
 
+.hint-mobile {
+	display: none;
+}
+
 .card-image {
 	width: 100%;
 	height: 100%;
@@ -794,5 +798,275 @@ footer {
 
 	.nav-links {
 		display: none; /* simple mobile nav hide */
+	}
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RESPONSIVE: TABLET & MOBILE OPTIMIZATION
+   Services → static stacked cards (no hover-flip needed)
+   Portfolio → native horizontal swipe with scroll-snap
+   ───────────────────────────────────────────────────────────── */
+
+/* ── TABLET (≤ 1024px) ─────────────────────────────────────── */
+@media (max-width: 1024px) {
+	/* ── Services: disable 3D flip, show content statically ── */
+	.services-grid {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.5rem;
+	}
+
+	.service-card {
+		perspective: none;
+		height: auto;
+	}
+
+	.service-card .card-inner {
+		transform-style: flat;
+		transition: none;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+		display: flex;
+		flex-direction: column;
+	}
+
+	.service-card:hover .card-inner {
+		transform: none;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+	}
+
+	.service-card .card-front,
+	.service-card .card-back {
+		position: relative;
+		width: 100%;
+		height: auto;
+		backface-visibility: visible;
+		border-radius: 0;
+		overflow: visible;
+	}
+
+	.service-card .card-front {
+		background: #ffffff;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		border-top: 4px solid var(--accent);
+		border-radius: 12px 12px 0 0;
+		padding: 2.5rem 2rem 1.5rem;
+	}
+
+	.service-card .service-logo {
+		width: 90px;
+		height: 90px;
+		padding: 0;
+		transition: none;
+	}
+
+	.service-card:hover .service-logo {
+		transform: none;
+	}
+
+	.service-card .service-logo img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	.service-card .card-back {
+		background: #ffffff;
+		color: var(--text-primary);
+		transform: none;
+		padding: 0 2rem 2.5rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		align-items: center;
+		text-align: center;
+		border-top: none;
+		border-radius: 0 0 12px 12px;
+	}
+
+	.service-card .card-back h3 {
+		color: var(--text-primary);
+		font-size: 1.15rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.service-card .card-back p {
+		color: var(--text-secondary);
+		font-size: 0.9rem;
+		line-height: 1.6;
+	}
+
+	/* ── Portfolio: switch to native horizontal swipe ── */
+	.portfolio-h-wrapper {
+		height: auto;
+	}
+
+	.portfolio-sticky-viewport {
+		position: relative;
+		top: auto;
+		height: auto;
+		padding: 5rem 0;
+	}
+
+	#portfolio {
+		padding-bottom: 0;
+	}
+
+	.portfolio-header {
+		margin-bottom: 2.5rem;
+	}
+
+	.portfolio-h-overflow {
+		padding: 1rem 0;
+		overflow-x: auto;
+		overflow-y: hidden;
+		-webkit-overflow-scrolling: touch;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none; /* Firefox */
+		-ms-overflow-style: none; /* IE/Edge */
+	}
+
+	.portfolio-h-overflow::-webkit-scrollbar {
+		display: none; /* Chrome/Safari */
+	}
+
+	.portfolio-h-track {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+		padding: 0 1.5rem;
+		width: max-content;
+		will-change: auto;
+		transform: none !important; /* override JS translateX */
+	}
+
+	.portfolio-card {
+		width: 320px;
+		height: 440px;
+		flex: 0 0 auto;
+		scroll-snap-align: center;
+	}
+
+	.portfolio-card:hover .card-image {
+		transform: none;
+	}
+
+	.portfolio-scroll-hint {
+		margin-top: 2rem;
+	}
+
+	.hint-desktop {
+		display: none;
+	}
+
+	.hint-mobile {
+		display: inline;
+	}
+}
+
+/* ── MOBILE (≤ 640px) ──────────────────────────────────────── */
+@media (max-width: 640px) {
+	/* ── Global section heading & spacing tuning ── */
+	.section-heading {
+		margin-bottom: 2.5rem;
+	}
+
+	.section-heading h2 {
+		font-size: 1.75rem;
+	}
+
+	.section-heading p {
+		font-size: 0.95rem;
+	}
+
+	.services-section,
+	.narrative-section,
+	.why-us-section,
+	.calculator-section {
+		padding: 4.5rem 0;
+	}
+
+	.container {
+		padding: 0 1.25rem;
+	}
+
+	/* ── Services: single column ── */
+	.services-grid {
+		grid-template-columns: 1fr;
+		gap: 1.25rem;
+	}
+
+	.service-card .card-front {
+		padding: 2rem 1.5rem 1.25rem;
+	}
+
+	.service-card .service-logo {
+		width: 72px;
+		height: 72px;
+	}
+
+	.service-card .card-back {
+		padding: 0 1.5rem 2rem;
+	}
+
+	.service-card .card-back h3 {
+		font-size: 1.1rem;
+	}
+
+	/* ── Portfolio: smaller cards for small screens ── */
+	.portfolio-sticky-viewport {
+		padding: 4rem 0;
+	}
+
+	.portfolio-header h2 {
+		font-size: 1.75rem;
+	}
+
+	.portfolio-header p {
+		font-size: 0.9rem;
+	}
+
+	.portfolio-h-overflow {
+		scroll-snap-type: x mandatory;
+	}
+
+	.portfolio-h-track {
+		gap: 1rem;
+		padding: 0 1rem;
+	}
+
+	.portfolio-card {
+		width: 78vw;
+		height: 420px;
+	}
+
+	.card-overlay {
+		padding: 1.5rem;
+	}
+
+	.card-overlay h3 {
+		font-size: 1.25rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.card-stats {
+		gap: 1.5rem;
+	}
+
+	.c-stat strong {
+		font-size: 1.1rem;
+	}
+
+	.portfolio-scroll-hint {
+		font-size: 0.7rem;
+		margin-top: 1.75rem;
+	}
+}
+
+/* ── SMALL MOBILE (≤ 380px) ────────────────────────────────── */
+@media (max-width: 380px) {
+	.portfolio-card {
+		width: 85vw;
+		height: 380px;
 	}
 }
