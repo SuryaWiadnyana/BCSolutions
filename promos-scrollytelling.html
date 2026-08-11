@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bali Cabin - Promos Scrollytelling</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "electric-lime": "#B4F523",
+                        "deep-forest": "#0E2A1E",
+                        "gold-accent": "#D4AF37",
+                        "bali-teal": "#106E6E",
+                    },
+                    fontFamily: {
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-bold": ["Outfit"],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+            background-color: #0E2A1E; /* Deep forest background */
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Glassmorphism Card Style avoiding rigid boxes */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px; /* Ultra rounded to avoid boxy look */
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .promo-item {
+            opacity: 0.3;
+            transform: scale(0.95);
+            transition: all 0.7s ease-out;
+        }
+
+        .promo-item.is-active {
+            opacity: 1;
+            transform: scale(1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(180, 245, 35, 0.3); /* electric lime subtle border */
+        }
+        
+        /* Smooth fade for backgrounds */
+        .bg-layer {
+            transition: opacity 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-electric-lime selection:text-deep-forest">
+
+    <!-- Mobile Header (Hidden on Desktop) -->
+    <div class="md:hidden fixed top-0 w-full z-50 bg-deep-forest/80 backdrop-blur-md p-4 text-center border-b border-white/10">
+        <h1 class="font-display-lg text-2xl text-electric-lime">Special Offers</h1>
+    </div>
+
+    <div class="flex flex-col md:flex-row min-h-screen relative">
+        
+        <!-- LEFT SIDE: Sticky Background Images -->
+        <div class="w-full md:w-1/2 h-[50vh] md:h-screen sticky top-0 z-0 overflow-hidden">
+            <!-- Background 1: Best Rates -->
+            <div id="bg-promo-1" class="bg-layer absolute inset-0 w-full h-full opacity-100">
+                <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-deep-forest via-deep-forest/50 to-transparent z-10"></div>
+                <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover" alt="Best Rates">
+            </div>
+            
+            <!-- Background 2: Festive Season -->
+            <div id="bg-promo-2" class="bg-layer absolute inset-0 w-full h-full opacity-0">
+                <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-deep-forest via-deep-forest/50 to-transparent z-10"></div>
+                <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover" alt="Festive Season">
+            </div>
+            
+            <!-- Background 3: Long Term Rental -->
+            <div id="bg-promo-3" class="bg-layer absolute inset-0 w-full h-full opacity-0">
+                <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-deep-forest via-deep-forest/50 to-transparent z-10"></div>
+                <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover" alt="Long Term Rental">
+            </div>
+
+            <!-- Sticky Titles Overlay -->
+            <div class="absolute inset-0 z-20 flex flex-col justify-end md:justify-center p-8 md:p-16 pointer-events-none">
+                <h1 class="font-display-lg text-6xl md:text-8xl text-electric-lime font-bold mb-2 md:mb-4 drop-shadow-lg">PROMOS</h1>
+                <p id="left-subtitle" class="font-body-md text-xl md:text-3xl text-white font-bold drop-shadow-md transition-opacity duration-300">
+                    Best Rates for Direct Booking
+                </p>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Scrollable Promo Content -->
+        <div class="w-full md:w-1/2 z-10 md:py-[30vh] py-[10vh] px-6 md:px-16 flex flex-col gap-[30vh] md:gap-[50vh]">
+            
+            <!-- Promo 1: Best Rates -->
+            <div class="promo-item is-active glass-card p-10 md:p-14 flex flex-col items-start text-left" data-target="bg-promo-1" data-subtitle="Best Rates for Direct Booking">
+                <div class="bg-electric-lime text-deep-forest px-4 py-2 rounded-full font-label-bold text-xs uppercase tracking-widest font-bold mb-6 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">verified</span>
+                    Exclusive Offer
+                </div>
+                <h2 class="font-display-lg text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                    Best Rates for Direct Booking
+                </h2>
+                <p class="font-body-md text-gray-300 text-lg mb-8 leading-relaxed">
+                    Book directly through our website to unlock the best available rates. Avoid third-party fees and enjoy complimentary perks upon arrival.
+                </p>
+                <a href="#" class="inline-block bg-white text-deep-forest font-label-bold text-sm font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:bg-electric-lime transition-colors">
+                    Claim Offer
+                </a>
+            </div>
+
+            <!-- Promo 2: Festive Season 2025 -->
+            <div class="promo-item glass-card p-10 md:p-14 flex flex-col items-start text-left" data-target="bg-promo-2" data-subtitle="Festive Season - 2025">
+                <div class="bg-gold-accent text-deep-forest px-4 py-2 rounded-full font-label-bold text-xs uppercase tracking-widest font-bold mb-6 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">celebration</span>
+                    Holiday Special
+                </div>
+                <h2 class="font-display-lg text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                    Festive Season - 2025
+                </h2>
+                <p class="font-body-md text-gray-300 text-lg mb-8 leading-relaxed">
+                    Celebrate the upcoming new year in tropical paradise. Enjoy exclusive gala dinners, complimentary champagne, and spectacular fireworks views right from your private pool.
+                </p>
+                <a href="#" class="inline-block bg-gold-accent text-deep-forest font-label-bold text-sm font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:bg-white transition-colors">
+                    Reserve Now
+                </a>
+            </div>
+
+            <!-- Promo 3: Long Term Rental -->
+            <div class="promo-item glass-card p-10 md:p-14 flex flex-col items-start text-left" data-target="bg-promo-3" data-subtitle="Long Term Rental">
+                <div class="bg-bali-teal text-white px-4 py-2 rounded-full font-label-bold text-xs uppercase tracking-widest font-bold mb-6 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">key</span>
+                    Extended Stay
+                </div>
+                <h2 class="font-display-lg text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                    Long Term Rental
+                </h2>
+                <p class="font-body-md text-gray-300 text-lg mb-8 leading-relaxed">
+                    Make Bali your second home. Enjoy massive monthly discounts, premium high-speed internet, and weekly housekeeping for stays of 30 nights or more.
+                </p>
+                <a href="#" class="inline-block bg-bali-teal text-white border border-transparent font-label-bold text-sm font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:border-white transition-colors">
+                    View Details
+                </a>
+            </div>
+            
+            <!-- Spacer to allow scrolling past the last item -->
+            <div class="h-[20vh] md:h-[30vh]"></div>
+
+        </div>
+    </div>
+
+    <!-- Scrollytelling Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const promoItems = document.querySelectorAll('.promo-item');
+            const bgLayers = document.querySelectorAll('.bg-layer');
+
+            // Set up Intersection Observer
+            const observerOptions = {
+                root: null,
+                rootMargin: '-30% 0px -40% 0px', // Trigger when item is near the middle of the screen
+                threshold: 0
+            };
+
+            const observerCallback = (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // 1. Highlight the active card
+                        promoItems.forEach(item => item.classList.remove('is-active'));
+                        entry.target.classList.add('is-active');
+
+                        // 2. Change the background image
+                        const targetBgId = entry.target.getAttribute('data-target');
+                        
+                        bgLayers.forEach(bg => {
+                            if (bg.id === targetBgId) {
+                                bg.classList.replace('opacity-0', 'opacity-100');
+                            } else {
+                                bg.classList.replace('opacity-100', 'opacity-0');
+                            }
+                        });
+
+                        // 3. Update the left subtitle text dynamically
+                        const newSubtitle = entry.target.getAttribute('data-subtitle');
+                        const subtitleEl = document.getElementById('left-subtitle');
+                        if (subtitleEl && newSubtitle) {
+                            subtitleEl.style.opacity = '0';
+                            setTimeout(() => {
+                                subtitleEl.textContent = newSubtitle;
+                                subtitleEl.style.opacity = '1';
+                            }, 300);
+                        }
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+            // Observe all promo cards
+            promoItems.forEach(item => observer.observe(item));
+        });
+    </script>
+</body>
+</html>
