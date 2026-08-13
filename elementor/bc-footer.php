@@ -102,21 +102,21 @@ class BC_Footer_Widget extends \Elementor\Widget_Base {
     protected function render() {
         $settings = $this->get_settings_for_display();
         ?>
-        <footer class="bc-footer">
-            <div class="bc-footer-container">
-                <div class="font-display-lg bc-footer-title">
+        <footer class="bcc-footer">
+            <div class="bcc-footer-container">
+                <div class="bcc-font-display-lg bcc-footer-title">
                     <?php echo esc_html( $settings['footer_title'] ); ?>
                 </div>
                 
                 <?php if ( ! empty( $settings['footer_links'] ) ) : ?>
-                <ul class="bc-footer-links font-label-sm">
+                <ul class="bcc-footer-links bcc-font-label-sm">
                     <?php foreach ( $settings['footer_links'] as $item ) : ?>
                     <li>
                         <?php
                         $target = $item['link_url']['is_external'] ? ' target="_blank"' : '';
                         $nofollow = $item['link_url']['nofollow'] ? ' rel="nofollow"' : '';
                         ?>
-                        <a href="<?php echo esc_url( $item['link_url']['url'] ); ?>" class="bc-footer-link" <?php echo $target . $nofollow; ?>>
+                        <a href="<?php echo esc_url( $item['link_url']['url'] ); ?>" class="bcc-footer-link" <?php echo $target . $nofollow; ?>>
                             <?php echo esc_html( $item['link_label'] ); ?>
                         </a>
                     </li>
@@ -124,7 +124,7 @@ class BC_Footer_Widget extends \Elementor\Widget_Base {
                 </ul>
                 <?php endif; ?>
 
-                <div class="font-label-sm bc-footer-copyright">
+                <div class="bcc-font-label-sm bcc-footer-copyright">
                     <?php echo esc_html( $settings['copyright_text'] ); ?>
                 </div>
             </div>

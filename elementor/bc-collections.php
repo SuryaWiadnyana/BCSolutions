@@ -229,17 +229,17 @@ class BC_Collections_Widget extends \Elementor\Widget_Base {
     protected function render() {
         $settings = $this->get_settings_for_display();
         ?>
-        <div class="bc-collections-container">
-            <header class="bc-collections-header fade-in-section">
-                <h1 class="font-display-lg bc-collections-title"><?php echo esc_html( $settings['title'] ); ?></h1>
-                <p class="font-body-lg bc-collections-desc"><?php echo esc_html( $settings['description'] ); ?></p>
+        <div class="bcc-collections-container">
+            <header class="bcc-collections-header bcc-fade-in-section">
+                <h1 class="bcc-font-display-lg bcc-collections-title"><?php echo esc_html( $settings['title'] ); ?></h1>
+                <p class="bcc-font-body-lg bcc-collections-desc"><?php echo esc_html( $settings['description'] ); ?></p>
             </header>
             
             <?php if ( ! empty( $settings['filters_list'] ) ) : ?>
-            <ul class="bc-category-filters font-label-sm">
+            <ul class="bcc-category-filters bcc-font-label-sm">
                 <?php $i = 0; foreach ( $settings['filters_list'] as $filter ) : ?>
                 <li>
-                    <a href="#" class="filter-link <?php echo $i === 0 ? 'active' : ''; ?>" data-filter="<?php echo esc_attr( $filter['filter_slug'] ); ?>">
+                    <a href="#" class="bcc-filter-link <?php echo $i === 0 ? 'bcc-active' : ''; ?>" data-filter="<?php echo esc_attr( $filter['filter_slug'] ); ?>">
                         <?php echo esc_html( $filter['filter_label'] ); ?>
                     </a>
                 </li>
@@ -247,12 +247,12 @@ class BC_Collections_Widget extends \Elementor\Widget_Base {
             </ul>
             <?php endif; ?>
 
-            <div class="bc-collections-grid">
+            <div class="bcc-collections-grid">
                 <?php if ( ! empty( $settings['items_list'] ) ) : ?>
                     <?php foreach ( $settings['items_list'] as $item ) : ?>
-                        <article class="collection-item fade-in-section" data-category="<?php echo esc_attr( $item['item_category'] ); ?>">
-                            <div class="collection-image-wrapper">
-                                <div class="collection-image-bg">
+                        <article class="bcc-collection-item bcc-fade-in-section" data-category="<?php echo esc_attr( $item['item_category'] ); ?>">
+                            <div class="bcc-collection-image-wrapper">
+                                <div class="bcc-collection-image-bg">
                                     <img 
                                         src="<?php echo esc_url( $item['item_image']['url'] ); ?>" 
                                         data-alt="<?php echo esc_attr( $item['item_alt'] ); ?>" 
@@ -261,16 +261,16 @@ class BC_Collections_Widget extends \Elementor\Widget_Base {
                                     />
                                 </div>
                             </div>
-                            <div class="collection-meta">
+                            <div class="bcc-collection-meta">
                                 <div>
-                                    <h2 class="font-headline-lg collection-title"><?php echo esc_html( $item['item_title'] ); ?></h2>
-                                    <p class="font-label-sm collection-category-text"><?php echo esc_html( $item['item_subtitle'] ); ?></p>
+                                    <h2 class="bcc-font-headline-lg bcc-collection-title"><?php echo esc_html( $item['item_title'] ); ?></h2>
+                                    <p class="bcc-font-label-sm bcc-collection-category-text"><?php echo esc_html( $item['item_subtitle'] ); ?></p>
                                 </div>
                                 <?php
                                 $target = $item['item_link_url']['is_external'] ? ' target="_blank"' : '';
                                 $nofollow = $item['item_link_url']['nofollow'] ? ' rel="nofollow"' : '';
                                 ?>
-                                <a class="font-label-sm collection-view-link" href="<?php echo esc_url( $item['item_link_url']['url'] ); ?>" <?php echo $target . $nofollow; ?>>
+                                <a class="bcc-font-label-sm bcc-collection-view-link" href="<?php echo esc_url( $item['item_link_url']['url'] ); ?>" <?php echo $target . $nofollow; ?>>
                                     <?php echo esc_html( $item['item_link_text'] ); ?>
                                 </a>
                             </div>

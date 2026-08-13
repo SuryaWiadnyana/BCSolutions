@@ -4,7 +4,7 @@
  *
  * Header minimal dengan Logo + View Toggle (Grid 2-kolom / List 1-kolom).
  * Menu navigasi antar halaman opsional.
- * Toggle memengaruhi tampilan .bc-collections-grid di halaman yang sama.
+ * Toggle memengaruhi tampilan .bcc-collections-grid di halaman yang sama.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -153,23 +153,23 @@ class BC_Header_Widget extends \Elementor\Widget_Base {
         $default_view = ! empty( $settings['default_view'] ) ? $settings['default_view'] : 'grid';
         $show_nav     = $settings['show_nav'] === 'yes';
         ?>
-        <nav class="bc-header-nav">
-            <div class="bc-header-container">
+        <nav class="bcc-header-nav">
+            <div class="bcc-header-container">
 
                 <!-- Logo -->
-                <a class="bc-header-logo" href="<?php echo esc_url( $settings['site_url']['url'] ); ?>">
+                <a class="bcc-header-logo" href="<?php echo esc_url( $settings['site_url']['url'] ); ?>">
                     <?php echo esc_html( $settings['site_title'] ); ?>
                 </a>
 
                 <!-- Navigasi Halaman (Opsional) -->
                 <?php if ( $show_nav && ! empty( $settings['nav_list'] ) ) : ?>
-                <ul class="bc-header-menu">
+                <ul class="bcc-header-menu">
                     <?php foreach ( $settings['nav_list'] as $item ) :
                         $target   = $item['nav_url']['is_external'] ? ' target="_blank"' : '';
                         $nofollow = $item['nav_url']['nofollow']     ? ' rel="nofollow"' : '';
                     ?>
                     <li>
-                        <a class="bc-header-link" href="<?php echo esc_url( $item['nav_url']['url'] ); ?>"<?php echo $target . $nofollow; ?>>
+                        <a class="bcc-header-link" href="<?php echo esc_url( $item['nav_url']['url'] ); ?>"<?php echo $target . $nofollow; ?>>
                             <?php echo esc_html( $item['nav_label'] ); ?>
                         </a>
                     </li>
@@ -178,9 +178,9 @@ class BC_Header_Widget extends \Elementor\Widget_Base {
                 <?php endif; ?>
 
                 <!-- View Toggle Buttons -->
-                <div class="bc-view-toggle" role="group" aria-label="View toggle">
+                <div class="bcc-view-toggle" role="group" aria-label="View toggle">
                     <button
-                        class="bc-view-btn <?php echo $default_view === 'grid' ? 'is-active' : ''; ?>"
+                        class="bcc-view-btn <?php echo $default_view === 'grid' ? 'bcc-is-active' : ''; ?>"
                         data-view="grid"
                         aria-label="Grid view"
                         title="Grid View"
@@ -188,7 +188,7 @@ class BC_Header_Widget extends \Elementor\Widget_Base {
                         <span class="material-symbols-outlined">grid_view</span>
                     </button>
                     <button
-                        class="bc-view-btn <?php echo $default_view === 'list' ? 'is-active' : ''; ?>"
+                        class="bcc-view-btn <?php echo $default_view === 'list' ? 'bcc-is-active' : ''; ?>"
                         data-view="list"
                         aria-label="List view"
                         title="List View"
